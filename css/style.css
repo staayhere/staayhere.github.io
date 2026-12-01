@@ -140,6 +140,9 @@ img {
     color: var(--color-text-primary);
     white-space: nowrap;
 }
+.gnb .logo-slash {
+    color: var(--color-text-tertiary);
+}
 
 /* --------------------------------------------------------------------------
    4. footer (상세화면용)
