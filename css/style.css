@@ -653,6 +653,19 @@ html.is-modal-open {
     flex: 645 1 0;
     min-width: 0;
 }
+/* 455 : 1025 (Figma 폭 비율) — 에듀웍스 초안·최종안 */
+.prj-img-list--narrow-wide {
+    display: flex;
+    gap: var(--size-20);
+}
+.prj-img-list--narrow-wide > :first-child {
+    flex: 455 1 0;
+    min-width: 0;
+}
+.prj-img-list--narrow-wide > :last-child {
+    flex: 1025 1 0;
+    min-width: 0;
+}
 
 /* 2열·3열·세로 3장 목록 */
 .prj-img-list--cols-2 {
@@ -709,6 +722,27 @@ html.is-modal-open {
 .prj-label--after {
     background-color: var(--color-bg-label-strong);
     color: var(--color-text-inverse);
+}
+/* 에듀웍스 초안·최종안 배지 (PC: 초안 가운데, 최종안 왼쪽) */
+.prj-img-list--narrow-wide .prj-label {
+    top: calc(100% * 28 / 850);
+}
+.prj-img-list--narrow-wide .prj-label--after {
+    left: calc(100% * 28 / 1025);
+    translate: none;
+    border: 1px solid var(--color-bg-accent);
+}
+/* 이미지 위 안내 문구 */
+.prj-img-note {
+    position: absolute;
+    right: var(--size-28);
+    bottom: var(--size-28);
+    color: var(--color-text-inverse-tertiary);
+    font-weight: 500;
+    font-size: var(--font-size-13);
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+    text-align: right;
 }
 
 /* 회고 */
@@ -860,6 +894,39 @@ html.is-modal-open {
     .prj-section > .prj-item > .prj-img-container img {
         height: 100%;
         object-fit: cover;
+    }
+    /* 화면이나 문구가 좌우 끝에 있어 자르면 안 되는 이미지 */
+    .prj-section > .prj-item > .prj-img-container--no-crop {
+        aspect-ratio: auto;
+    }
+    .prj-section > .prj-item > .prj-img-container--no-crop img {
+        height: auto;
+    }
+    .prj-img-list--narrow-wide {
+        flex-direction: column;
+    }
+    .prj-img-list--narrow-wide > :first-child,
+    .prj-img-list--narrow-wide > :last-child {
+        flex: none;
+    }
+    /* 모바일: 배지 2개 모두 왼쪽 위 */
+    .prj-img-list--narrow-wide .prj-label,
+    .prj-img-list--narrow-wide .prj-label--after {
+        top: var(--size-12);
+        left: var(--size-12);
+        translate: none;
+    }
+    .prj-img-note {
+        right: var(--size-12);
+        bottom: var(--size-12);
+    }
+    .prj-img-list--narrow-wide .prj-img-note {
+        max-width: 40%;
+    }
+    /* 템플릿 목록은 문구가 화면과 겹치므로 이미지 아래에 배치 */
+    .prj-img-container--no-crop .prj-img-note {
+        position: static;
+        padding: 0 var(--size-12) var(--size-12);
     }
 
     /* 여러 장 목록은 세로로 쌓기 (원본 비율 유지) */

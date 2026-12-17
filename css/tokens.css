@@ -32,6 +32,7 @@
   --slate-100: #edf1f8;
   --slate-150: #e7e9ee;
   --slate-400: #8ea1c4;
+  --slate-700: #505559;
   --slate-800: #343948;
   --lavender-200: #d9d9ea;
   --mint-100: #def1ea;
@@ -129,6 +130,10 @@
 .prj--art-funding {
   --color-bg-media: var(--warm-800);
   --color-bg-media-strong: var(--warm-800);
+}
+.prj--web-builder {
+  --color-bg-media: var(--slate-700);
+  --color-bg-media-strong: var(--slate-700);
 }
 
 /* --------------------------------------------------------------------------
