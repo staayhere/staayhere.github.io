@@ -422,6 +422,12 @@ html.is-modal-open {
 /* --------------------------------------------------------------------------
    9. 상세화면 — prj-header / prj-meta-list / prj-links / prj-overview
    -------------------------------------------------------------------------- */
+/* 스크롤해도 gnb와 prj-header를 함께 상단에 고정 */
+.prj-top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
 .prj-header {
     border-bottom: 1px solid var(--color-border-strong);
     background-color: var(--color-bg-page);
@@ -838,6 +844,10 @@ html.is-modal-open {
     }
 
     /* 상세화면 */
+    /* 모바일은 화면을 많이 차지해 고정하지 않음 */
+    .prj-top {
+        position: static;
+    }
     .prj-info .back-link {
         display: none;
     }
